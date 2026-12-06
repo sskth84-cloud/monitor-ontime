@@ -520,7 +520,7 @@ h+='<h2>รายละเอียดงานที่ไม่ Ontime</h2><di
 if(!NL.length)h+='<p class="note">'+((S.ox||[]).length||(S.fx||[]).length?'ไม่มีงานที่ไม่ Ontime ตามเกณฑ์ปัจจุบัน':'รายละเอียดรายออเดอร์ไม่ถูกแชร์ในข้อมูลชุดนี้ (อัปโหลดไฟล์ OrderExport ในเครื่องนี้อีกครั้ง หรือให้ผู้อัปโหลดเลือกแชร์รายชื่อ)')+'</p>';
 else h+='<div class="tbl">'+tb(['ประเภท','Slot','คนขับ','เลขที่ออเดอร์','ชื่อลูกค้า','เวลาส่ง','ต่างจาก Slot'],FL.slice(0,100).map(function(r){return ['<b style="color:'+(r.ty==='ส่งก่อนเวลา'?FC.b[1]:FC.d[1])+'">'+r.ty+'</b>',E(r.sl),E(r.drv),E(r.ord),E(sl(r.cust,24)),r.tx,r.df]}))+'</div><p class="note">แสดง '+Math.min(100,FL.length)+' จาก '+nf(FL.length)+' รายการ · เรียงจากเกินกำหนดมากสุด · เกณฑ์: ก่อน Slot เริ่มเกิน '+te+' นาที / หลัง Slot จบเกิน '+tl+' นาที</p>';
 var D=Object.keys(A.D).map(function(k){return[k,A.D[k]]}).sort(function(a,b){return b[1].n-a[1].n});
-if(D.length){var mx=D[0][1].n;h+='<h2>ออเดอร์ที่ยังส่งไม่เสร็จ (Executing) แยกตามคนขับ</h2>'+D.map(function(x,i){var a=x[1];return '<div class="rw"><div class="rn"><span>'+(i+1)+'</span><b>'+E(x[0])+'</b><small style="margin-left:auto;color:var(--mut)">'+nf(a.n)+' บิล</small></div><div class="fc-bar" style="height:9px;width:'+(a.n/mx*100).toFixed(1)+'%">'+(a.d?'<i style="width:'+(a.d/a.n*100).toFixed(1)+'%;background:'+FC.d[1]+'"></i>':'')+(a.p?'<i class="pend" style="width:'+(a.p/a.n*100).toFixed(1)+'%;background:'+FC.p[1]+'"></i>':'')+'</div><small style="color:var(--mut)">Delayed '+nf(a.d)+' · Pending '+nf(a.p)+'</small></div>'}).join('')+'<div class="er"><span><b>Executing รวม</b></span><b>'+nf(T.d+T.p)+' บิล</b></div>';
+if(D.length){var mx=D[0][1].n;
 var M={};(S.fc||[]).forEach(function(t){if(t[0]!==2)return;var dn=S.fd.d[t[5]],gi=fgi(t[2]),k=fcCls(t,S),m=M[dn]||(M[dn]={c:[0,0,0,0],d:[0,0,0,0],n:0});m.c[gi]++;if(k==='d')m.d[gi]++;m.n++});var ML=Object.keys(M).sort(function(a,b){return M[b].d.reduce(function(x,y){return x+y},0)-M[a].d.reduce(function(x,y){return x+y},0)||M[b].n-M[a].n});
 if(ML.length){h+='<h2>ติดตามคนขับ × Slot (ยังส่งไม่สำเร็จ)</h2><div class="tbl fc-mx">'+tb(['คนขับ'].concat(FG.map(function(g){return g[0]})).concat(['รวมค้าง']),ML.map(function(n){var m=M[n];return [E(n)].concat(m.c.map(function(c,i){return c?'<b>'+nf(c)+'</b>'+(m.d[i]?' <span style="color:'+FC.d[1]+'">(เลย '+nf(m.d[i])+')</span>':''):'–'})).concat(['<b>'+nf(m.n)+'</b>'])}))+'</div><p class="note">ตัวเลข = ออเดอร์ที่ยังไม่ Delivered ใน Slot นั้น · (เลย n) = เลยเวลา Slot จบ + '+DY.tl+' นาที ณ เวลาของไฟล์ · เรียงคนขับที่เลยมากสุดก่อน</p>'}
 var X=(S.fx||[]),now=S.snap;if(X.length){var L=X.map(function(r){var ov=now!=null?now-r.se:null;return{r:r,ov:ov}}).sort(function(a,b){return (b.ov||-1e9)-(a.ov||-1e9)});
@@ -1395,6 +1395,46 @@ NAV=[['Monitor On-time',[[13,'On-time Forecast'],[12,'ยอดขายปร�
 dxModeChips=function(){return ''};
 var R0=R;R=function(){if(tab!==12&&tab!==13)tab=13;DX.mon='';return R0.apply(this,arguments)};
 tab=13;DX.mon='';
+try{R()}catch(e){}
+})();
+</script>
+<style>
+body.pk #v .pkb{position:relative;outline:2px dashed #94a3b8;outline-offset:3px;border-radius:8px;cursor:pointer;margin-top:30px}
+body.pk #v .pkb.pks{outline:3px solid #1976d2;background:rgba(25,118,210,.06)}
+body.pk #v .pkb::before{content:'☐ เลือก';position:absolute;top:-28px;left:0;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:#e2e8f0;color:#334155;z-index:5}
+body.pk #v .pkb.pks::before{content:'☑ เลือกแล้ว';background:#1976d2;color:#fff}
+body.pk #v .tools{display:none}
+#pkbar{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0f172a;color:#fff;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+#pkbar button{font:inherit;font-size:15px;padding:9px 14px;border-radius:10px;border:0;cursor:pointer;min-height:42px}
+#pkbar .go{background:#facc15;color:#0f172a;font-weight:700}#pkbar .sec{background:#334155;color:#fff}
+body.pk main#v{padding-bottom:90px}
+</style>
+<script>
+/* บันทึกรูปเฉพาะช่วงที่เลือก */
+(function(){
+var PK=false,SEL={};
+function V(){return document.getElementById('v')}
+function blocks(){var v=V(),kids=[].slice.call(v.children).filter(function(e){return !e.classList.contains('tools')&&e.id!=='pkbar'&&e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'}),G=[],cur=null;
+ kids.forEach(function(e){if(/^H[23]$/.test(e.tagName)){cur=[e];G.push(cur)}else if(cur&&!e.classList.contains('xfl')&&!e.classList.contains('chips')&&!e.matches('label.up'))cur.push(e);else{cur=null;G.push([e])}});return G}
+function wrap(){var v=V();[].slice.call(v.querySelectorAll(':scope > .pkb')).forEach(function(w){while(w.firstChild)v.insertBefore(w.firstChild,w);w.remove()});
+ if(!PK)return;blocks().forEach(function(g,i){if(!g[0].offsetHeight&&g.length===1)return;var w=document.createElement('div');w.className='pkb'+(SEL[i]?' pks':'');w.dataset.pki=i;v.insertBefore(w,g[0]);g.forEach(function(e){w.appendChild(e)})});bar()}
+function n(){return Object.keys(SEL).filter(function(k){return SEL[k]}).length}
+function bar(){var b=document.getElementById('pkbar');if(!PK){if(b)b.remove();return}if(!b){b=document.createElement('div');b.id='pkbar';document.body.appendChild(b)}
+ b.innerHTML='<span>เลือกแล้ว <b>'+n()+'</b> ส่วน</span><button class="sec" data-pk="all">เลือกทั้งหมด</button><button class="sec" data-pk="none">ล้าง</button><button class="go" data-pk="save">🖼 บันทึกรูป</button><button class="sec" data-pk="x">ยกเลิก</button>'}
+function start(){PK=true;SEL={};document.body.classList.add('pk');wrap()}
+function stop(){PK=false;SEL={};document.body.classList.remove('pk');wrap();bar()}
+function save(){if(!n()){alert('แตะเลือกส่วนที่ต้องการก่อน');return}var v=V(),hid=[];
+ [].forEach.call(v.querySelectorAll(':scope > .pkb'),function(w){if(!SEL[w.dataset.pki]){hid.push(w);w.style.display='none'}});[].forEach.call(v.querySelectorAll(':scope > .tools'),function(w){hid.push(w);w.style.display='none'});
+ document.body.classList.remove('pk');var b=document.getElementById('pkbar');if(b)b.style.display='none';
+ var done=false,back=function(){if(done)return;done=true;hid.forEach(function(w){w.style.display=''});stop()};
+ var o=imgOut;imgOut=function(c,fn){imgOut=o;back();return o(c,fn)};setTimeout(function(){if(imgOut!==o)imgOut=o;back()},20000);
+ tlImg()}
+var TB=tlBar;tlBar=function(){return TB().replace('<button data-tl="xls"','<button data-tl="pick" title="แตะเลือกเฉพาะส่วนที่ต้องการ แล้วบันทึกเป็นรูป">✂️ เลือกช่วงบันทึก</button><button data-tl="xls"')};
+var R1=R;R=function(){var r=R1.apply(this,arguments);if(PK)wrap();return r};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-tl="pick"],[data-pk]');
+ if(t){e.preventDefault();e.stopPropagation();var a=t.dataset.pk;if(t.dataset.tl==='pick')start();else if(a==='x')stop();else if(a==='save')save();
+  else{blocks();[].forEach.call(V().querySelectorAll(':scope > .pkb'),function(w){SEL[w.dataset.pki]=a==='all';w.classList.toggle('pks',a==='all')});bar()}return}
+ if(!PK)return;var w=e.target.closest('#v > .pkb');if(!w)return;e.preventDefault();e.stopPropagation();var i=w.dataset.pki;SEL[i]=!SEL[i];w.classList.toggle('pks',!!SEL[i]);bar()},true);
 try{R()}catch(e){}
 })();
 </script>
