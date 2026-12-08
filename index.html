@@ -1448,7 +1448,7 @@ function ooSL(k){var m=String(k||'').match(/^(\d{1,4})\s*(.*)$/);if(!m)return k;
 function ooPct(a,b){return b?(a/b*100).toFixed(1)+'%':'–'}
 function ooBar(v,mx,c){return '<div style="height:12px;border-radius:0 4px 4px 0;background:'+(c||'#257de0')+';width:'+(mx?Math.max(2,v/mx*100):0).toFixed(1)+'%"></div>'}
 var OOV=null;
-function tOO(){var O=ooLd();var up='<div class="seg"><label class="up">อัปโหลดไฟล์ OOS Order item Detail (.xlsx)<input id="oof" type="file" accept=".xlsx,.xls" hidden></label>'+(O?'<button data-ooclr="1">🗑 ลบข้อมูล</button>':'')+'</div>';
+function tOO(){var O=ooLd();var up='<div class="seg"><label class="up">อัปโหลดไฟล์ OOS Order item Detail (.xlsx)<input id="oof" type="file" accept=".xlsx,.xls" hidden></label>'+(O?'<button data-ooclr="1">🗑 ลบข้อมูล</button>':'')+'</div>'+'<p class="note" style="margin:4px 0 10px">📂 ที่มาข้อมูล: <b>BI → OOS Overview → OOS Order item Detail</b> · Export เป็น Excel (.xlsx) แล้วอัปโหลดที่ปุ่มด้านบน</p>';
  var h='<p class="pd">Out of Shelf · ไฟล์ OOS Order item Detail (รายบรรทัดสินค้าที่หยิบไม่ได้) · ข้อมูลเก็บเฉพาะในเครื่องนี้</p>'+up;OOV=null;
  if(!O)return h+'<div class="cd"><h3>ยังไม่มีข้อมูล</h3><p class="note">อัปโหลดไฟล์ OOS Order item Detail (export จากรีพอร์ต มีคอลัมน์ order_number, delivery_date, short_reason, plan_num, short_num, simInventoryQty, ฯลฯ) ระบบจะแยกสาเหตุ ทำกราฟรายวัน รายชั่วโมง ราย Dept / Class และรายการสินค้าที่ต้องเร่งเติม</p></div>';
  var A0=O.rows,AR={};A0.forEach(function(r){if(r.ar==null)r.ar='-';AR[r.ar]=(AR[r.ar]||0)+1});var arl=Object.keys(AR).sort(function(a,b){return (+a||999)-(+b||999)}),fa=Object.keys(OO.ar).filter(function(k){return OO.ar[k]&&AR[k]});
