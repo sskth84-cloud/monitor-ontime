@@ -98,7 +98,7 @@ body.hn #v .note,body.hn #v p.pd{display:none}.ms{width:1400px;background:#fff;c
 .ms-p{background:#f2f8fe;border-radius:8px;padding:8px 10px}.ms-p small{display:block;color:#4d6580;font-size:12px}.ms-pv b{font-size:26px}.ms-pv span{font-size:12px;color:#4d6580}
 @media print{@page{size:A4 landscape;margin:6mm}body *{visibility:hidden}#ms,#ms *{visibility:visible}#ms{position:absolute;left:0;top:0;zoom:.72;border:0}}
 </style><style>.soT td,.soT th{white-space:nowrap}.cxT td,.cxT th{white-space:nowrap}.cxT td.cxr{white-space:normal;min-width:220px;max-width:420px;font-size:13px}.msT td,.msT th,.msd td,.msd th{white-space:nowrap}.pdg td,.pdg th{white-space:nowrap}.pdg table{font-size:13px}</style></head><body>
-<div id="app"><aside id="side"><div class="bn">Monitor On-time</div><nav id="nav"></nav></aside><div id="sc"></div><div id="ct">
+<div id="app"><aside id="side"><div class="bn">Monitor On-time</div><nav id="nav"></nav><div style="padding:12px 10px;border-top:1px solid #e2e8f0;margin-top:8px"><button id="clrAllX" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid #dc2626;background:#fff;color:#dc2626;font:inherit;font-weight:700;cursor:pointer">🗑 ล้างข้อมูลทั้งหมด</button><button id="clrOpen" style="width:100%;margin-top:8px;padding:9px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:inherit;cursor:pointer">☑ เลือกหน้าที่จะล้าง</button><div style="font-size:11px;color:#64748b;margin-top:6px;line-height:1.4">ลบข้อมูลที่อัปไว้ในเครื่องนี้ (On-time, ยอดขาย, OOS, งานจัดค้าง, แจ้งสินค้าขาด)</div></div></aside><div id="sc"></div><div id="ct">
 <header><button id="mb" aria-label="เมนู">☰</button><div style="flex:1;min-width:0"><h1>Monitor On-time</h1><p id="fn">O2O</p><p id="st"></p></div><button type="button" id="ogHome" class="oghome" title="กลับหน้าแรก เลือก Staff หรือ Operation">🏠 หน้าแรก</button><label class="up">อัปโหลดไฟล์ใหม่<input id="f" type="file" accept=".xlsx" hidden></label></header>
 <main id="v"></main></div></div>
 <script>
@@ -1587,6 +1587,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  else{var d=t.dataset.ood;if(d==='*')OO.d={};else OO.d[d]=!OO.d[d]}
  R();window.scrollTo(0,y)},true);
 
+
 NAV=[['Monitor On-time',[[13,'On-time Forecast'],[12,'ยอดขายประจำวัน'],[8,'Out of Shelf (OOS)'],[9,'งานจัดค้าง Fresh Dept 1–5'],[23,'แจ้งสินค้าขาด']]]];
 dxModeChips=function(){return '<div class="chips"><button data-dxm="f" class="'+(DX.mon?'':'on')+'">Forecast</button><button data-dxm="m" class="'+(DX.mon==='m'?'on':'')+'">Monitor Status Order</button></div>'};
 var R0=R;R=function(){if(tab!==12&&tab!==13&&tab!==8&&tab!==9&&tab!==23)tab=13;if(DX.mon&&DX.mon!=='m')DX.mon='';var r=R0.apply(this,arguments);try{stShow()}catch(e){}return r};
@@ -1641,6 +1642,25 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-tl="
   else{blocks();[].forEach.call(V().querySelectorAll(':scope > .pkb'),function(w){SEL[w.dataset.pki]=a==='all';w.classList.toggle('pks',a==='all')});bar()}return}
  if(!PK)return;var w=e.target.closest('#v > .pkb');if(!w)return;e.preventDefault();e.stopPropagation();var i=w.dataset.pki;SEL[i]=!SEL[i];w.classList.toggle('pks',!!SEL[i]);bar()},true);
 try{R()}catch(e){}
+})();
+</script>
+
+<style>#clrM{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:9500;display:none;align-items:center;justify-content:center;padding:16px}#clrM.on{display:flex}#clrM .bx{background:#fff;border-radius:16px;max-width:440px;width:100%;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}#clrM h3{margin:0 0 4px;font-size:18px}#clrM label{display:flex;gap:10px;align-items:center;padding:10px 8px;border-radius:10px;cursor:pointer;font-size:15px}#clrM label:hover{background:#f1f5f9}#clrM input{width:20px;height:20px}#clrM small{color:#64748b}#clrM .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}#clrM .bt button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer}#clrM .bt .go{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:700}</style>
+<div id="clrM" role="dialog" aria-modal="true"><div class="bx"><h3>🗑 ล้างข้อมูล</h3><p class="note" style="margin:0 0 8px">เลือกหน้าที่จะล้างข้อมูล (ล้างเฉพาะในเครื่องนี้)</p><div id="clrL"></div><div class="bt"><button data-clr="all">เลือกทั้งหมด</button><button data-clr="none">ไม่เลือก</button><button data-clr="x">ยกเลิก</button><button class="go" data-clr="go">ล้างที่เลือก</button></div></div></div>
+<script>
+(function(){
+var G=[['ontime','On-time Forecast + Monitor Status Order',['o2o_ontime','o2o.cpd','o2o.tseen']],['daily','ยอดขายประจำวัน',['o2o_daily']],['oos','Out of Shelf (OOS)',['mo_oos2','mo_oos_hs']],['pk','งานจัดค้าง Fresh Dept 1–5',['mo_pk']],['so','แจ้งสินค้าขาด',['o2o_oos']]];
+function has(g){try{return g[2].some(function(k){return localStorage.getItem(k)!=null&&k.indexOf('_hs')<0&&k.indexOf('.cpd')<0&&k.indexOf('.tseen')<0})}catch(e){return false}}
+function open(){var L=document.getElementById('clrL');L.innerHTML=G.map(function(g){var h=has(g);return '<label><input type="checkbox" value="'+g[0]+'"'+(h?' checked':'')+'><span><b>'+g[1]+'</b><br><small>'+(h?'มีข้อมูล':'ไม่มีข้อมูล')+'</small></span></label>'}).join('');document.getElementById('clrM').classList.add('on');document.body.classList.remove('nav')}
+function close(){document.getElementById('clrM').classList.remove('on')}
+function wipe(sel){var nm=G.filter(function(g){return sel.indexOf(g[0])>=0}).map(function(g){return g[1]});G.forEach(function(g){if(sel.indexOf(g[0])<0)return;g[2].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}})});try{sessionStorage.setItem('mo_clr',nm.join(', '))}catch(x){}location.reload()}
+document.addEventListener('click',function(e){var t=e.target;if(t.id==='clrAllX'){e.preventDefault();e.stopPropagation();if(!confirm('ยืนยันการล้างข้อมูลทั้งหมด?\nข้อมูลที่อัปไว้ทุกหน้าในเครื่องนี้จะถูกลบ (ลบแล้วกู้คืนไม่ได้)'))return;wipe(G.map(function(g){return g[0]}));return}if(t.id==='clrOpen'){e.preventDefault();e.stopPropagation();open();return}if(t.id==='clrM'){close();return}var b=t.closest&&t.closest('[data-clr]');if(!b)return;e.preventDefault();e.stopPropagation();var a=b.dataset.clr,cb=[].slice.call(document.querySelectorAll('#clrL input'));
+ if(a==='x'){close();return}if(a==='all'||a==='none'){cb.forEach(function(c){c.checked=a==='all'});return}
+ var sel=cb.filter(function(c){return c.checked}).map(function(c){return c.value});if(!sel.length){alert('เลือกหน้าที่จะล้างข้อมูลก่อน');return}
+ var nm=G.filter(function(g){return sel.indexOf(g[0])>=0}).map(function(g){return g[1]});
+ if(!confirm('ยืนยันการลบข้อมูลในเครื่องนี้?\n\n'+nm.map(function(x){return '• '+x}).join('\n')))return;
+ wipe(sel)},true);
+try{var m=sessionStorage.getItem('mo_clr');if(m){sessionStorage.removeItem('mo_clr');setTimeout(function(){alert('ล้างข้อมูลแล้ว: '+m)},300)}}catch(e){}
 })();
 </script>
 </body></html>
